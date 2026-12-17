@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="ornek.css?v=1">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-anim')</script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
@@ -29,6 +30,7 @@
     <a href="#problem" data-nav="problem">Жоба</a>
     <a href="#s1" data-nav="s1">Қадамдар</a>
     <a href="#sim" data-nav="sim">Симулятор</a>
+    <a href="#ornek" data-nav="ornek">Өрнек</a>
     <a href="#idea" data-nav="idea">Идея</a>
     <a href="#author" data-nav="author">Автор</a>
   </nav>
@@ -83,15 +85,18 @@
 
   <!-- 2. ChatGPT → Gemini -->
   <section id="ai" class="sec" data-ch="2" data-side="l">
-    <div class="panel">
-      <span class="num">Жұмыс тәсілі</span>
+    <div class="panel flow" id="flowDemo">
+      <span class="num">Жұмыс тәсілі · өзің көр</span>
       <h2>ChatGPT <em>жазады</em>, Gemini <em>жасайды</em></h2>
-      <ol class="pipe">
-        <li><b>Мұғалім</b><span>Тақырып, кезеңдер, рубрика</span></li>
-        <li><b>ChatGPT</b><span>Сценарийден толық промпт</span></li>
-        <li><b>Gemini Canvas</b><span>Промпттан index.html</span></li>
-        <li><b>Оқушы</b><span>Сілтеме немесе QR-код</span></li>
-      </ol>
+      <p class="flow-lead">Тақырыпты таңда да, батырманы бас: идея → промпт → код → дайын симулятор.</p>
+      <div class="flow-topics" role="group" aria-label="Тақырып">
+        <button type="button" data-t="colors" aria-pressed="true">Түстерді араластыру</button>
+        <button type="button" data-t="ornek" aria-pressed="false">Симметриялы өрнек</button>
+        <button type="button" data-t="safety" aria-pressed="false">Қауіпсіз жұмыс</button>
+      </div>
+      <ol class="flow-steps"><li>Идея</li><li>ChatGPT</li><li>Gemini</li><li>Симулятор</li></ol>
+      <div class="flow-win" aria-live="polite"></div>
+      <button class="btn flow-next" type="button">ChatGPT-ға жазу →</button>
       <p class="note">Мазмұнды мұғалім ойлайды. ЖИ тек көмекші: оның әр нәтижесін мұғалім тексереді.</p>
     </div>
   </section>
@@ -243,6 +248,40 @@
     </div>
   </section>
 
+  <section id="ornek" class="ornek">
+    <div class="ornek-content">
+    <span class="num">2-мысал · күнделікті сабақ</span>
+    <h2>Симметриялы өрнек құрастыр</h2>
+    <p class="intro">Келесі күн — келесі тақырып: дәл сол тәсілмен ою-өрнек симуляторы. Құрастырған өрнегіңді «Бұйымда көру» батырмасымен көлемді тұскиізге айналдыр.</p>
+    <p class="intro">Сол жақтағы өрнекті осьтің оң жағына айнадай көшір. Мотивті, түсті және бағытты өзің таңда.</p>
+<div class="lesson-shell"><div class="lesson-top"><span id="modeLabel">01 / Симметрияны зерттеу</span><span>6 × 4 тор</span></div><div class="lesson-layout"><div class="workbench">
+<div class="tool-group"><h3 class="tool-title">1. Мотивті таңда</h3><div id="motifTools" class="motif-tools"></div></div>
+<div class="color-row"><div class="tool-group"><h3 class="tool-title">2. Түсін таңда</h3><div id="colorTools" class="swatches"></div></div><div class="tool-group"><h3 class="tool-title">Панель түсі</h3><div id="backgroundTools" class="swatches"></div></div></div>
+<div class="edit-tools"><button id="flip" aria-pressed="false">Айналдыру ↔</button><button id="erase">Өшіру</button><button id="undo" disabled>Болдырмау ↶</button></div>
+<p id="toolStatus" class="tool-status" aria-live="polite"></p>
+<div class="board-labels"><span>Үлгі</span><span>Сенің өрнегің</span></div><div id="board" class="board" role="group" aria-label="Симметрия өрнегінің 6 баған, 4 жолдан тұратын торы"></div>
+<p class="board-help">Бос торды бас — элемент қосылады. Толған торды бас — элемент таңдалады. Одан кейін мотивін, түсін не бағытын өзгерте аласың.</p>
+<div class="actions lesson-actions"><button id="check" class="primary">Тексеру ✓</button><button id="previewButton">Бұйымда көру ↗</button><button id="savePNG">PNG сақтау ↓</button></div><p id="feedback" class="feedback" role="status">Оң жақтағы бос торлардан баста. Оське дейінгі қашықтықты салыстыр.</p>
+<div class="free-tools"><button id="freeMode" hidden>Еркін құрастыру ↗</button><label id="axisControl" hidden><input id="showAxis" type="checkbox" checked> Симметрия осін көрсету</label></div>
+</div><figure id="panelPreview" class="panel-preview" hidden><div class="preview-heading"><h3>Өрнегің — бұйымда</h3><button id="closePreview" aria-label="Бұйым көрінісін жабу">×</button></div><canvas id="panelCanvas" aria-label="Өз өрнегіңнің көлемді панелі" tabindex="0"></canvas><div id="panelFallback" class="flat-preview" hidden></div><figcaption>Материалдың шартты көрінісі</figcaption><p class="small">Саусақпен не тінтуірмен сүйреп бұр. Пернетақтада: солға және оңға көрсеткілері.</p></figure></div>
+<div class="reflection"><div><label for="reason">Түстерді не үшін таңдадың?</label><p>Түс таңдауыңды өз ойыңмен түсіндір. Жауабыңды мұғалім бағалайды.</p></div><div><textarea id="reason" rows="3" placeholder="Мен бұл түстерді таңдадым, себебі…"></textarea><span id="saveStatus" class="small" role="status"></span></div></div><div class="lesson-bottom"><span class="small">Жұмыс пен жауап осы браузерде сақталады.</span><button id="reset" class="text-button">Қайта бастау ↺</button></div></div>
+<details class="descriptors" open><summary>Дескрипторлар</summary><ul><li>Элементтерді осьтен бірдей қашықтықта орналастырады <span>Жүйе тексереді</span></li><li>Элементтің бағытын айнадай өзгертеді <span>Жүйе тексереді</span></li><li>Түс таңдауын түсіндіреді <span>Мұғалім бағалайды</span></li><li>Өз композициясын құрастырады <span>Мұғалім бағалайды</span></li></ul></details></div>
+  </section>
+
+  <section id="apta" class="apta">
+    <div class="apta-content">
+    <span class="num">Апталық идеялар</span>
+    <h2>Күн сайын — жаңа симулятор</h2>
+    <p>Жоспарлау мысалы: бір тәсіл — әр күнге жаңа тапсырма.</p>
+    <div class="week-grid">
+<article><span class="day-name">Дүйсенбі</span><h3><a href="#sim">Түстерді араластыру</a></h3><span class="badge">Жұмыс істейді — жоғарыда</span></article>
+<article><span class="day-name">Сейсенбі</span><h3><a href="#ornek">Симметриялы өрнек</a></h3><span class="badge">Жұмыс істейді — жоғарыда</span></article>
+<article><span class="day-name">Сәрсенбі</span><h3>Тігіс түрлері: қадам ұзындығы</h3><span class="badge">Идея</span></article>
+<article><span class="day-name">Бейсенбі</span><h3>Киіз басу реті</h3><span class="badge">Идея</span></article>
+<article><span class="day-name">Жұма</span><h3>Ағаштан бұйым: өлшеу мен белгілеу</h3><span class="badge">Идея</span></article>
+</div></div>
+  </section>
+
   <!-- Педагогическая идея -->
   <section id="idea" class="idea">
     <div class="idea-head reveal">
@@ -251,7 +290,7 @@
     </div>
     <div class="idea-grid">
       <article class="reveal"><h3>Өзектілігі</h3><p>Шеберханада құрал мен уақыт шектеулі, ал оқушы операцияны көбіне дайындықсыз орындайды. Мұғалімге әр тақырыпқа арналған қолжетімді интерактивті құрал қажет.</p></article>
-      <article class="reveal"><h3>Мақсаты</h3><p>ChatGPT және Gemini көмегімен әр оқу тақырыбына HTML-симулятор жасап, оқушылардың технологиялық әрекетті саналы әрі қауіпсіз орындау дағдысын қалыптастыру.</p></article>
+      <article class="reveal"><h3>Мақсаты</h3><p>ChatGPT және Gemini көмегімен күнделікті сабаққа HTML-симулятор жасап, оқушылардың технологиялық әрекетті саналы әрі қауіпсіз орындау дағдысын қалыптастыру.</p></article>
       <article class="reveal"><h3>Міндеттері</h3><ul><li>Тақырыпты кезеңдерге бөліп, сценарий құру</li><li>Сценарийден промпт жазып, симулятор жасау</li><li>Дескриптор бойынша формативті бағалауды енгізу</li><li>Симуляторды сабаққа және үй тапсырмасына кіріктіру</li></ul></article>
       <article class="reveal"><h3>Жаңашылдығы</h3><p>Мұғалім бағдарламалауды білмей-ақ жеке симулятор жасайды. Ұпай тек нақты әрекет үшін беріледі, оқушы қатенің салдарын бірден көреді.</p></article>
       <article class="reveal"><h3>Практикалық маңыздылығы</h3><p>Симулятор жаңа тақырыпқа кіріспеде, шеберханаға дейінгі жаттығуда және QR-код арқылы үй тапсырмасында қолданылады. Әріптестер үлгіні өз пәніне бейімдей алады.</p></article>
@@ -315,7 +354,9 @@
   </div>
 </div>
 
-<script type="module" src="sim.js?v=7"></script>
-<script type="module" src="app.js?v=7"></script>
+<script type="module" src="sim.js?v=8"></script>
+<script type="module" src="ornek.js?v=1"></script>
+<script type="module" src="flow.js?v=1"></script>
+<script type="module" src="app.js?v=8"></script>
 </body>
 </html>

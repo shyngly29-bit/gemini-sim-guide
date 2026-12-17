@@ -1,0 +1,160 @@
+/* Scoped lesson styles adapted from the standalone lesson. */
+#ornek {position:relative;z-index:1;background:var(--paper);padding:10vh clamp(16px,6vw,96px);border-top:1px solid rgba(198,166,117,.4);--bg:#F7F3EB;--ink:#242424;--blue:#722F3E;--coral:#D94C43;--lime:#EAD9B8;font-family:var(--sans)}
+#ornek .ornek-content{max-width:1296px;margin:auto}
+#ornek button, #ornek a, #ornek input, #ornek textarea{-webkit-tap-highlight-color:transparent}
+#ornek button, #ornek input, #ornek textarea{font:inherit}
+#ornek button, #ornek a{touch-action:manipulation}
+#ornek button, #ornek .button{display:inline-flex;align-items:center;justify-content:center;gap:18px;border:1px solid var(--line);border-radius:8px;padding:12px 18px;background:var(--paper);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;min-height:44px;transition:background .2s,transform .2s}
+#ornek button:hover, #ornek .button:hover{background:#EFE6D7}
+#ornek button:disabled{cursor:default;background:#e5e9ef;color:#5F5A55}
+#ornek a{color:inherit;text-underline-offset:5px}
+#ornek a:hover{color:var(--blue)}
+#ornek :focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+#ornek button.primary, #ornek .primary{background:var(--blue);border-color:var(--blue);color:#FFFDF8}
+#ornek .primary:hover{background:#572431;color:#FFFDF8}
+#ornek [hidden]{display:none!important}
+#ornek h1, #ornek h2, #ornek h3{font-family:var(--serif);letter-spacing:-.04em}
+#ornek h1, #ornek h2, #ornek h3, #ornek p, #ornek figure{margin:0}
+#ornek h3{font-size:24px;line-height:1.2;letter-spacing:-.025em}
+#ornek p{line-height:1.7}
+#ornek button{letter-spacing:-.02em}
+#ornek .small, #ornek .footnote{font-size:12px;line-height:1.65}
+#ornek .actions{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:28px}
+#ornek .intro{max-width:670px;font-size:16px;margin-top:-16px;margin-bottom:30px}
+#ornek .lesson-shell{background:#FFFDF8;border:1px solid var(--line);border-radius:12px;padding:24px}
+#ornek .lesson-top{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.05em;border-bottom:1px dashed var(--line);padding-bottom:18px;margin-bottom:24px}
+#ornek .lesson-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+#ornek .lesson-layout.has-preview{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#ornek .workbench{min-width:0;max-width:800px;width:100%;margin:auto}
+#ornek .tool-title{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:0;margin-bottom:12px}
+#ornek .motif-tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+#ornek .motif-tools button{flex-direction:column;padding:8px 4px;gap:6px;font-size:10px;min-width:0}
+#ornek .motif-tools svg{width:38px;height:38px}
+#ornek .motif-tools button[aria-pressed=true]{border:2px solid var(--blue);background:#F5EAE6;padding:7px 3px}
+#ornek .color-row{display:flex;justify-content:space-between;gap:14px;margin:22px 0}
+#ornek .swatches{display:flex;gap:8px;flex-wrap:wrap}
+#ornek .swatches button{border:1px solid #8b95a7;background:var(--swatch);width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;position:relative}
+#ornek .swatches button[aria-pressed=true]:after{content:'';position:absolute;inset:-5px;border:2px solid var(--blue);border-radius:50%}
+#ornek .edit-tools{display:flex;flex-wrap:wrap;gap:8px}
+#ornek .edit-tools button{font-size:12px;padding:8px 13px}
+#ornek .edit-tools button[aria-pressed=true]{background:var(--lime);border-color:var(--ink)}
+#ornek .tool-status{font-size:11px;margin:12px 0;min-height:19px}
+#ornek .board-labels{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:10px;margin-bottom:8px}
+#ornek .board{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid #8f98a5;background:#EDE3D0;isolation:isolate}
+#ornek .board.axis:after{content:'';position:absolute;left:50%;top:-4px;bottom:-4px;border-left:2px dashed var(--blue);pointer-events:none;z-index:3}
+#ornek .cell{position:relative;padding:4px;border-radius:0;min-height:0;aspect-ratio:1;background:transparent;border:1px solid #8b95a7;min-width:0}
+#ornek .cell:hover{background:#ffffff40}
+#ornek .cell[aria-disabled=true]{cursor:default}
+#ornek .cell svg{width:100%;height:100%;pointer-events:none}
+#ornek .cell.selected{box-shadow:inset 0 0 0 3px var(--blue)}
+#ornek .cell.correct{box-shadow:inset 0 0 0 4px var(--lime)}
+#ornek .cell.incorrect{box-shadow:inset 0 0 0 4px var(--coral)}
+#ornek .cell.incorrect:after{content:'!';background:var(--coral);color:var(--ink);font-size:12px;position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%}
+#ornek .cell.correct:after{content:'✓';background:var(--lime);color:var(--ink);font-size:12px;position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%}
+#ornek .board-help{font-size:10px;margin-top:10px;line-height:1.6}
+#ornek .lesson-actions{gap:8px;margin-top:18px}
+#ornek .lesson-actions button{font-size:12px;padding:10px 14px}
+#ornek .feedback{margin-top:16px;background:var(--bg);padding:13px;border-left:3px solid var(--blue);font-size:12px}
+#ornek .feedback.success{background:#EEF5F1}
+#ornek .free-tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px}
+#ornek .free-tools label{font-size:12px;display:flex;align-items:center;gap:6px}
+#ornek .panel-preview{align-self:start;position:sticky;top:100px;background:var(--bg);padding:16px;border:1px solid var(--line);border-radius:8px;min-width:0}
+#ornek .preview-heading{display:flex;justify-content:space-between;align-items:center}
+#ornek .preview-heading h3{font-size:17px}
+#ornek .preview-heading button{padding:4px 10px;min-height:36px;font-size:22px}
+#ornek .panel-preview canvas{width:100%;height:350px;display:block;touch-action:none}
+#ornek .panel-preview figcaption{font-size:10px;margin-bottom:10px}
+#ornek .reflection{border-top:1px dashed var(--line);margin-top:28px;padding-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#ornek .reflection label{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:-.03em}
+#ornek .reflection p{font-size:12px;margin-top:10px;max-width:350px}
+#ornek textarea{resize:vertical;width:100%;min-width:0;min-height:90px;padding:12px;border:1px solid #C6A675;border-radius:6px;font-size:13px;color:var(--ink);background:var(--bg)}
+#ornek textarea::placeholder{color:#5F5A55}
+#ornek .lesson-bottom{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-top:18px}
+#ornek .text-button{border:0;background:none;font-size:12px;padding:8px}
+#ornek .descriptors{margin-top:24px}
+#ornek .descriptors summary{cursor:pointer;font-family:var(--serif);font-weight:600;font-size:21px;padding:18px 0}
+#ornek .descriptors ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#ornek .descriptors li{font-size:12px;padding:16px;background:#FFFDF8;border-radius:6px}
+#ornek .descriptors li span{display:block;font-size:10px;color:var(--blue);margin-top:8px}
+#ornek .flat-preview{height:100%;display:grid;place-items:center;padding:40px 20px}
+#ornek .flat-preview svg{width:100%;filter:drop-shadow(5px 12px 9px #17243b30);transform:perspective(800px) rotateX(10deg) rotateY(-10deg)}
+#ornek h2{margin:0 0 24px}
+#ornek .intro{margin:0 0 22px;max-width:800px}
+#ornek .lesson-shell{border-radius:22px;box-shadow:var(--shadow)}
+#ornek .tool-title{margin-top:0}
+#ornek .color-row{flex-wrap:wrap}
+#ornek .lesson-top{gap:12px}
+#ornek .lesson-top span:last-child{flex-shrink:0}
+#ornek .reflection>*{min-width:0}
+#ornek .reflection label{font-family:var(--serif)}
+#ornek .preview-heading{gap:10px}
+#ornek .preview-heading h3{margin:0}
+#ornek .flat-preview{min-height:250px}
+#ornek .flat-preview svg{height:auto}
+#apta {position:relative;z-index:1;background:var(--paper);padding:0 clamp(16px,6vw,96px) 10vh}
+#apta .apta-content{max-width:1296px;margin:auto}
+#apta .week-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:32px}
+#apta article{display:flex;flex-direction:column;min-width:0;background:var(--ivory);border:1px solid rgba(198,166,117,.35);border-radius:22px;padding:24px;transition:transform .3s,box-shadow .3s}
+#apta article:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+#apta .day-name{font:600 12px var(--sans);color:var(--forest)}
+#apta h3{font:700 23px/1.25 var(--serif);color:var(--burg);margin:20px 0 24px;overflow-wrap:anywhere}
+#apta a{text-decoration-thickness:1px;text-underline-offset:5px}
+#apta a:hover{color:var(--forest)}
+#apta .badge{align-self:flex-start;margin-top:auto;padding:6px 10px;border:1px solid rgba(198,166,117,.6);border-radius:16px;font-size:11px;line-height:1.5;background:#EAD9B8}
+@media(max-width:1100px){
+  #apta .week-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #ornek .lesson-layout.has-preview{grid-template-columns:minmax(0,1fr)}
+  #ornek .panel-preview{position:static}
+}
+@media(max-width:700px){
+  #ornek .lesson-shell{padding:15px}
+  #ornek .motif-tools{gap:4px}
+  #ornek .motif-tools button{font-size:9px;line-height:1.3;overflow-wrap:anywhere}
+  #ornek .motif-tools svg{width:30px;height:30px}
+  #ornek .swatches button{width:30px;height:30px;min-height:30px}
+  #ornek .edit-tools{gap:6px}
+  #ornek .edit-tools button{font-size:11px;padding:8px 10px}
+  #ornek .cell{padding:3px}
+  #ornek .lesson-actions{gap:8px}
+  #ornek .lesson-actions button{font-size:11px;padding:10px}
+  #ornek .panel-preview canvas{height:280px}
+  #ornek .reflection{grid-template-columns:minmax(0,1fr);gap:16px}
+  #ornek .lesson-bottom{align-items:flex-start;flex-wrap:wrap}
+  #ornek .descriptors ul{grid-template-columns:minmax(0,1fr)}
+  #apta .week-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Демонстрация пути «идея → ChatGPT → Gemini → симулятор» в разделе #ai */
+#ai .panel.flow{width:min(600px,100%)}
+#ai .flow-lead{color:#3E3A36;margin:-4px 0 12px}
+#ai .flow-topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#ai .flow-topics button{border:1.5px solid rgba(198,166,117,.55);background:#FFFDF8;color:var(--forest);border-radius:999px;padding:7px 14px;font:600 13px var(--sans);cursor:pointer;transition:background .2s,color .2s}
+#ai .flow-topics button[aria-pressed="true"]{background:var(--forest);color:#fff;border-color:var(--forest)}
+#ai .flow-steps{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 10px;counter-reset:f}
+#ai .flow-steps li{counter-increment:f;flex:1;text-align:center;font:600 12px var(--sans);color:var(--mute);border-bottom:3px solid #E6DDCB;padding:4px 0 6px;transition:color .3s,border-color .3s}
+#ai .flow-steps li::before{content:counter(f) ". "}
+#ai .flow-steps li.on{color:var(--burg);border-color:var(--burg)}
+#ai .flow-steps li.done{color:var(--forest);border-color:var(--forest)}
+#ai .flow-win{border-radius:16px;overflow:hidden;border:1px solid rgba(36,36,36,.12);background:#fff;min-height:250px;margin-bottom:12px;box-shadow:0 14px 34px -20px rgba(60,40,30,.45);animation:fwIn .35s ease-out}
+@keyframes fwIn{from{opacity:0;transform:translateY(8px)}}
+#ai .fw-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#EFE7D8;font:600 12px var(--sans);color:#3E3A36}
+#ai .fw-bar i{width:9px;height:9px;border-radius:50%;background:#D9776B}#ai .fw-bar i:nth-child(2){background:#E7C77B}#ai .fw-bar i:nth-child(3){background:#8CC7A5}
+#ai .fw-bar span{margin-left:6px}#ai .fw-bar em{margin-left:auto;font-style:normal;background:var(--gold);color:var(--char);border-radius:6px;padding:2px 8px}
+#ai .fw-body{padding:14px;display:grid;gap:10px;font-size:14px;line-height:1.5}
+#ai .fw-meta{margin:0;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--burg)}
+#ai .fw-idea{margin:0;font:600 20px/1.3 var(--serif);color:var(--forest)}
+#ai .fw-hint{margin:0;color:var(--mute)}
+#ai .bubble{border-radius:14px;padding:10px 12px;white-space:pre-wrap}
+#ai .bubble.me{background:#EFE7D8;margin-left:14%}
+#ai .bubble.ai{background:#FBF8F1;border:1px solid #E6DDCB;margin-right:6%}
+#ai .bubble.ai b{display:block;color:var(--burg);font-size:12px;margin-bottom:4px}
+#ai .flow-win.gem{background:#1F2421}
+#ai .flow-win.gem .fw-bar{background:#2B2B2B;color:#EEE}
+#ai .fw-code{margin:0;font:13px/1.65 var(--mono);color:#E6E1D6;white-space:pre-wrap;word-break:break-word;min-height:150px}
+#ai .fw-code span{display:inline;animation:fwIn .25s ease-out}
+#ai .fw-status{margin:0;color:#8CC7A5;font:600 12px var(--mono)}
+#ai .fw-ok{margin:0;font:700 22px var(--serif);color:var(--forest)}
+#ai .flow-win.done .btn{justify-self:start}
+#ai .flow-next{width:100%;justify-content:center}
+#ai .flow-next[disabled]{opacity:.6}
+@media (prefers-reduced-motion:reduce){#ai .flow-win,#ai .fw-code span{animation:none}}
